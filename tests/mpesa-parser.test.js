@@ -1,0 +1,60 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const html = fs.readFileSync('app/src/main/assets/spendwise.html', 'utf8');
+const start = html.indexOf("const SND=");
+const end = html.indexOf("function sync()", start);
+assert.notEqual(start, -1, 'M-Pesa parser block must exist');
+assert.notEqual(end, -1, 'M-Pesa sync function must follow parser');
+const parserSource = html.slice(start, end) + '\nglobalThis.parseSpendwise = parse;';
+const sandbox = { window: {}, Date, String, Number, Math };
+vm.runInNewContext(parserSource, sandbox);
+const parse = sandbox.parseSpendwise;
+const sms = (body, ts = 1765000000000) => ({ body, ts });
+
+test('parses a person-to-person M-Pesa send', () => {
+  const x = parse(sms('QAB12CD34E Confirmed. Ksh1,250.00 sent to Jane Doe 0712345678 on 7/12/26.'));
+  assert.equal(x.y, 's');
+  assert.equal(x.a, 1250);
+  assert.equal(x.k, 'p');
+  assert.match(x.n, /Jane Doe/);
+});
+
+test('parses received money as income', () => {
+  const x = parse(sms('QAB12CD34F Confirmed. You have received Ksh2,500.00 from John Doe 0712345678 on 7/12/26.'));
+  assert.equal(x.y, 'i');
+  assert.equal(x.a, 2500);
+  assert.match(x.n, /John Doe/);
+});
+
+test('does not count reversals as transactions', () => {
+  assert.equal(parse(sms('QAB12CD34G Confirmed. Reversal of Ksh1,000.00 completed.')), undefined);
+});
+
+test('classifies Fuliza as a loan, not spending', () => {
+  const x = parse(sms('QAB12CD34H Confirmed. Fuliza M-PESA amount is Ksh500.00.'));
+  assert.equal(x.y, 'l');
+});
+
+test('classifies airtime as spending in airtime category', () => {
+  const x = parse(sms('QAB12CD34J Confirmed. Ksh100.00 airtime purchase successful.'));
+  assert.equal(x.y, 's');
+  assert.equal(x.c, 'Airtime and data');
+});
+
+test('classifies withdrawals as spending', () => {
+  const x = parse(sms('QAB12CD34K Confirmed. Ksh1,000.00 withdrawn from your M-PESA account.'));
+  assert.equal(x.y, 's');
+  assert.match(x.n, /withdrawal/i);
+});
+
+test('ignores unrelated or unrecognized messages', () => {
+  assert.equal(parse(sms('Welcome to M-PESA. Your balance is Ksh5,000.00')), undefined);
+});
+
+test('uses a stable confirmation code as the transaction ID', () => {
+  const x = parse(sms('QAB12CD34L Confirmed. Ksh200.00 sent to Shop 0712345678.'));
+  assert.equal(x.id, 'QAB12CD34L');
+});
