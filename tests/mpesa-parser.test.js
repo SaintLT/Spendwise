@@ -77,3 +77,15 @@ test('Android startup and SMS import never clear the existing transaction array'
   assert.doesNotMatch(html, /if\(window\.Android&&S\.demo\)\{S\.tx=\[\]/);
   assert.doesNotMatch(html, /SpendwiseImport=l=>\{let ch=0;if\(S\.demo\)\{S\.tx=\[\]/);
 });
+
+test('classifies M-Shwari movements as own transfers', () => {
+  const x = parse(sms('QAB12CD34M Confirmed. Ksh1,000.00 transferred to M-Shwari account.'));
+  assert.equal(x.y, 'o');
+  assert.match(x.n, /M-Shwari/);
+});
+
+test('classifies paybill payments as spending', () => {
+  const x = parse(sms('QAB12CD34N Confirmed. Ksh750.00 paid to City Water for account 12345.'));
+  assert.equal(x.y, 's');
+  assert.equal(x.k, 't');
+});
