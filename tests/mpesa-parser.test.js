@@ -5,6 +5,13 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync('app/src/main/assets/spendwise.html', 'utf8');
 const start = html.indexOf("const SND=");
+const backupStart = html.indexOf('function validateBackup(p){');
+const backupEnd = html.indexOf('function mergeBackup()', backupStart);
+assert.notEqual(backupStart, -1, 'Backup validator must exist');
+assert.notEqual(backupEnd, -1, 'Backup merge must follow validator');
+const backupSandbox = {};
+vm.runInNewContext(html.slice(backupStart, backupEnd) + '\nglobalThis.validateSpendwiseBackup = validateBackup;', backupSandbox);
+const validateBackup = backupSandbox.validateSpendwiseBackup;
 const end = html.indexOf("function sync()", start);
 assert.notEqual(start, -1, 'M-Pesa parser block must exist');
 assert.notEqual(end, -1, 'M-Pesa sync function must follow parser');
@@ -88,4 +95,33 @@ test('classifies paybill payments as spending', () => {
   const x = parse(sms('QAB12CD34N Confirmed. Ksh750.00 paid to City Water for account 12345.'));
   assert.equal(x.y, 's');
   assert.equal(x.k, 't');
+});
+
+test('accepts a valid Spendwise v1 backup', () => {
+  const p = { app:'Spendwise', schemaVersion:1, data:{
+    tx:[{id:'A1',t:1765000000000,a:250,n:'Shop',y:'s',c:'Shopping',k:'t'}],
+    goals:[{id:'G1',name:'Emergency fund',target:10000,saved:1000}],
+    catBudgets:{Shopping:5000}, rules:{Shop:'Shopping'}
+  }};
+  assert.equal(validateBackup(p), true);
+});
+
+test('rejects a backup with one malformed transaction before merging', () => {
+  const p = { app:'Spendwise', schemaVersion:1, data:{
+    tx:[
+      {id:'A1',t:1765000000000,a:250,n:'Shop',y:'s',c:'Shopping',k:'t'},
+      {id:'A2',t:'not-a-date',a:0,n:'',y:'bad',c:3,k:null}
+    ], goals:[]
+  }};
+  assert.equal(validateBackup(p), false);
+});
+
+test('rejects unsupported schema versions and malformed savings goals', () => {
+  assert.equal(validateBackup({app:'Spendwise',schemaVersion:2,data:{tx:[],goals:[]}}), false);
+  assert.equal(validateBackup({app:'Spendwise',schemaVersion:1,data:{tx:[],goals:[{id:'G',name:'Trip',target:-1,saved:0}]}}), false);
+});
+
+test('rejects malformed category budgets and smart-category rules', () => {
+  assert.equal(validateBackup({app:'Spendwise',schemaVersion:1,data:{tx:[],goals:[],catBudgets:{Food:'many'}}}), false);
+  assert.equal(validateBackup({app:'Spendwise',schemaVersion:1,data:{tx:[],goals:[],rules:{Shop:42}}}), false);
 });
