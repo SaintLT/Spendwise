@@ -178,7 +178,7 @@ const row=x=>`<button class="row" onclick="det('${x.id}')"><div class="ic">${esc
 const PG=['h','t','s','b','a','g','p','m'],TAB=['h','t','s','b','a','g'];
 S.stk=(Array.isArray(S.stk)?S.stk:[]).filter(p=>PG.includes(p));if(!PG.includes(S.pg))S.pg='h';
 const localDayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-if(!S.dayKey)S.dayKey=localDayKey();
+if(!S.dayKey){S.dayKey=localDayKey();S.sel=Date.now();save()}else if(new Date(S.sel).toDateString()!==new Date().toDateString()){S.sel=Date.now();save()}
 function refreshDateContext(){const k=localDayKey();if(S.dayKey!==k){S.dayKey=k;S.sel=Date.now();S.tm=Date.now();save();return true}return false}
 function go(p,d){refreshDateContext();if(p&&p!=S.pg){const i=S.stk.lastIndexOf(p);if(i>=0){S.stk.length=i;d=TAB.includes(p)?'in':'bck'}else{S.stk.push(S.pg);if(S.stk.length>12)S.stk.shift();d=TAB.includes(p)&&TAB.includes(S.pg)?'in':'fwd'}S.pg=p}
 save();document.documentElement.className=S.dark?'dk':'';document.documentElement.style.setProperty('--ac',TH[S.theme]);
