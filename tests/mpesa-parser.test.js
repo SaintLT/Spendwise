@@ -58,3 +58,17 @@ test('uses a stable confirmation code as the transaction ID', () => {
   const x = parse(sms('QAB12CD34L Confirmed. Ksh200.00 sent to Shop 0712345678.'));
   assert.equal(x.id, 'QAB12CD34L');
 });
+
+test('fallback IDs distinguish different same-time messages with the same amount', () => {
+  const ts = 1765000000000;
+  const a = parse(sms('Ksh300.00 debited for Shop A purchase.', ts));
+  const b = parse(sms('Ksh300.00 debited for Shop B purchase.', ts));
+  assert.ok(a && b);
+  assert.notEqual(a.id, b.id);
+  assert.equal(a.id, parse(sms('Ksh300.00 debited for Shop A purchase.', ts)).id);
+});
+
+test('rejects invalid timestamps and zero-value messages', () => {
+  assert.equal(parse(sms('Ksh100.00 airtime purchase.', 0)), undefined);
+  assert.equal(parse(sms('Ksh0.00 airtime purchase.')), undefined);
+});
