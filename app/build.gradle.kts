@@ -29,6 +29,11 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // Install alongside the production app; never shares its Android app data.
+            applicationIdSuffix = ".test"
+            versionNameSuffix = "-test"
+        }
         release {
             signingConfig = if (keystorePath != null) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
             isMinifyEnabled = false
