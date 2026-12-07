@@ -3,6 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 val runNo = System.getenv("GITHUB_RUN_NUMBER") ?: "1"
+val appVersionCode = System.getenv("APP_VERSION_CODE")?.toIntOrNull() ?: runNo.toInt()
+val appVersionName = System.getenv("APP_VERSION_NAME") ?: "1.3." + runNo
 // The signing key is no longer stored in the repository. GitHub Actions supplies it from
 // private Secrets (see .github/workflows/build.yml). Without it, for example when you open
 // the project on your own computer, the app is signed with the debug key instead.
@@ -14,8 +16,8 @@ android {
         applicationId = "com.spendwise.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = runNo.toInt()
-        versionName = "1.3." + runNo
+        versionCode = appVersionCode
+        versionName = appVersionName
     }
     signingConfigs {
         if (keystorePath != null) {

@@ -102,7 +102,7 @@ The signing key is **not** stored in this repo. Add these four secrets under **S
 
 Never commit a signing keystore or its passwords to a repository. Keep the keystore file and its password somewhere safe and private. If you lose them, the app can no longer be updated in place.
 
-The repository's previous signing key was exposed. Removing it from the current files does not remove copies from Git history or undo that exposure. Complete and test the signing-key migration before publishing a release intended to update existing installations.
+The signing key is managed through private GitHub Actions secrets and is not stored in the repository. Releases must continue using the configured signing identity so existing installations can update in place. Keep the keystore and passwords backed up securely; losing them can prevent future updates.
 
 If you fork this project, create your own signing key, keep it private, and configure your own release workflow.
 
