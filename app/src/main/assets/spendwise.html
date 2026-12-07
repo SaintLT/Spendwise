@@ -165,11 +165,18 @@ const payload={app:'Spendwise',schemaVersion:1,exportedAt:new Date().toISOString
 const html='<div class="sh" onclick="if(event.target==this)swBack()"><div><h2 style="margin-top:0">Data backup</h2><p class="mu">Copy this JSON and keep it somewhere safe. It includes your transactions, goals, categories, budgets and settings. Import merges records and keeps your current preferences.</p><label>Backup data</label><textarea id="bkout" rows="7" readonly style="height:150px;font:11px/1.4 monospace"></textarea><button class="b" onclick="const x=$(\'#bkout\');x.select();x.setSelectionRange(0,x.value.length);document.execCommand(\'copy\');toast(\'Backup copied — save it somewhere safe\')">Copy backup</button><h2>Restore / merge a backup</h2><p class="mu">Paste a Spendwise backup below. Existing transactions and goals are kept; duplicates are skipped.</p><textarea id="bkin" rows="6" style="height:120px;font:11px/1.4 monospace" placeholder="Paste backup JSON here"></textarea><button class="g" style="width:100%" onclick="mergeBackup()">Import and merge backup</button><button class="g" style="width:100%;margin-top:8px" onclick="swBack()">Close</button></div></div>';
 $('#sh').innerHTML=html;$('#bkout').value=JSON.stringify(payload,null,2)
 }
+function validateBackup(p){
+if(!p||p.app!=='Spendwise'||p.schemaVersion!==1||!p.data||!Array.isArray(p.data.tx)||!Array.isArray(p.data.goals))return false;
+const validTx=x=>x&&x.id!==undefined&&String(x.id).length>0&&Number.isFinite(Number(x.t))&&Number(x.t)>0&&Number.isFinite(Number(x.a))&&Number(x.a)>0&&typeof x.n==='string'&&x.n.trim().length>0&&['s','i','o','l'].includes(x.y)&&typeof x.c==='string'&&typeof x.k==='string';
+const validGoal=g=>g&&g.id!==undefined&&String(g.id).length>0&&typeof g.name==='string'&&g.name.trim().length>0&&Number.isFinite(Number(g.target))&&Number(g.target)>0&&Number.isFinite(Number(g.saved))&&Number(g.saved)>=0;
+const validMap=(o,predicate)=>o===undefined||(o&&typeof o==='object'&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>k.length>0&&predicate(v)));
+return p.data.tx.every(validTx)&&p.data.goals.every(validGoal)&&validMap(p.data.catBudgets,v=>Number.isFinite(Number(v))&&Number(v)>=0)&&validMap(p.data.rules,v=>typeof v==='string');
+}
 function mergeBackup(){let p;try{p=JSON.parse($('#bkin').value)}catch(e){toast('That is not valid JSON');return}
-if(!p||p.app!=='Spendwise'||p.schemaVersion!==1||!p.data||!Array.isArray(p.data.tx)||!Array.isArray(p.data.goals)){toast('This is not a supported Spendwise backup');return}
-const ids=new Set(S.tx.map(x=>String(x.id))),incoming=p.data.tx.filter(x=>x&&x.id!==undefined&&Number.isFinite(+x.t)&&Number.isFinite(+x.a)&&typeof x.n==='string'&&['s','i','o','l'].includes(x.y));let added=0;
+if(!validateBackup(p)){toast('Backup is invalid or from an unsupported version');return}
+const ids=new Set(S.tx.map(x=>String(x.id))),incoming=p.data.tx;let added=0;
 incoming.forEach(x=>{if(!ids.has(String(x.id))){S.tx.push(x);ids.add(String(x.id));added++}});
-const gids=new Set((S.goals||[]).map(x=>String(x.id)));p.data.goals.forEach(g=>{if(g&&g.id&&!gids.has(String(g.id))){S.goals.push(g);gids.add(String(g.id))}});
+const gids=new Set((S.goals||[]).map(x=>String(x.id)));p.data.goals.forEach(g=>{if(!gids.has(String(g.id))){S.goals.push(g);gids.add(String(g.id))}});
 S.catBudgets=Object.assign({},p.data.catBudgets||{},S.catBudgets||{});S.rules=Object.assign({},p.data.rules||{},S.rules||{});save();$('#sh').innerHTML='';go();toast(added+' transactions merged; existing records kept')
 }
 function prof(){const dys=new Set(S.tx.map(x=>+d0(x.t))).size;return back('Profile')+`<div class="cd" style="text-align:center"><div class="av" style="width:72px;height:72px;font-size:32px;margin:0 auto 10px">${esc((S.name||'?')[0].toUpperCase())}</div><b style="font-size:20px">${esc(S.name||'Add your name')}</b><div class="mu">${esc(S.email||'No email added yet')}</div></div>
