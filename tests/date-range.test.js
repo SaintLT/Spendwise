@@ -22,12 +22,12 @@ const today = new Date(anchor);
 today.setHours(0, 0, 0, 0);
 
 test('yesterday selects exactly the previous local calendar day', () => {
-  assert.deepEqual(Array.from(context.rangeFor('yesterday', '', '', anchor)), [+today - 864e5, +today]);
+  const result = context.rangeFor('yesterday', '', '', anchor);\n  assert.equal(result[0], +today - 864e5);\n  assert.equal(result[1], +today);
 });
 
 test('rolling 7-day and 30-day ranges include today', () => {
-  assert.deepEqual(Array.from(context.rangeFor('7d', '', '', anchor)), [+today - 6 * 864e5, +today + 864e5]);
-  assert.deepEqual(Array.from(context.rangeFor('30d', '', '', anchor)), [+today - 29 * 864e5, +today + 864e5]);
+  const week = context.rangeFor('7d', '', '', anchor);\n  assert.equal(week[0], +today - 6 * 864e5);\n  assert.equal(week[1], +today + 864e5);
+  const month = context.rangeFor('30d', '', '', anchor);\n  assert.equal(month[0], +today - 29 * 864e5);\n  assert.equal(month[1], +today + 864e5);
 });
 
 test('month range uses calendar month boundaries', () => {
@@ -35,7 +35,7 @@ test('month range uses calendar month boundaries', () => {
   start.setDate(1);
   const end = new Date(start);
   end.setMonth(end.getMonth() + 1);
-  assert.deepEqual(Array.from(context.rangeFor('month', '', '', anchor)), [+start, +end]);
+  const result = context.rangeFor('month', '', '', anchor);\n  assert.equal(result[0], +start);\n  assert.equal(result[1], +end);
 });
 
 test('custom ranges include both selected dates', () => {
@@ -48,5 +48,5 @@ test('custom ranges include both selected dates', () => {
 test('custom ranges normalise reversed dates', () => {
   const forward = Array.from(context.rangeFor('custom', '2026-12-01', '2026-12-05', anchor));
   const reversed = Array.from(context.rangeFor('custom', '2026-12-05', '2026-12-01', anchor));
-  assert.deepEqual(reversed, forward);
+  assert.equal(reversed[0], forward[0]);\n  assert.equal(reversed[1], forward[1]);
 });
