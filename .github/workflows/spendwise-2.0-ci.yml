@@ -35,6 +35,7 @@ jobs:
           open("/tmp/spendwise.js", "w", encoding="utf-8").write(scripts[0])
           PY
           node --check /tmp/spendwise.js
+          node --test tests/*.test.js
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
       - name: Upload validation APK
