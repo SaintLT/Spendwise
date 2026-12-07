@@ -38,6 +38,7 @@ test('rolling 7-day and 30-day ranges include today', () => {
 
 test('month range uses calendar month boundaries', () => {
   const start = new Date(anchor);
+  start.setHours(0, 0, 0, 0);
   start.setDate(1);
   const end = new Date(start);
   end.setMonth(end.getMonth() + 1);
