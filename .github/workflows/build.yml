@@ -1,16 +1,18 @@
 name: Build and release APK
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       version_code:
         description: Android versionCode (must be greater than the installed app)
         required: true
-        default: "40"
+        default: "43"
       version_name:
         description: App version shown in Android
         required: true
-        default: "1.3.40"
+        default: "1.4.03"
 
 permissions:
   contents: write
@@ -44,16 +46,16 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          APP_VERSION_CODE: ${{ inputs.version_code }}
-          APP_VERSION_NAME: ${{ inputs.version_name }}
+          APP_VERSION_CODE: ${{ github.event_name == 'workflow_dispatch' && inputs.version_code || '43' }}
+          APP_VERSION_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.version_name || '1.4.03' }}
         run: gradle assembleRelease --no-daemon
       - name: Prepare release asset
         run: cp app/build/outputs/apk/release/app-release.apk Spendwise.apk
       - name: Publish stable release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ inputs.version_name }}
-          name: Spendwise ${{ inputs.version_name }}
+          tag_name: v${{ github.event_name == 'workflow_dispatch' && inputs.version_name || '1.4.03' }}
+          name: Spendwise ${{ github.event_name == 'workflow_dispatch' && inputs.version_name || '1.4.03' }}
           prerelease: false
           make_latest: true
           files: Spendwise.apk
