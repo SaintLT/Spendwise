@@ -22,12 +22,12 @@ const today = new Date(anchor);
 today.setHours(0, 0, 0, 0);
 
 test('yesterday selects exactly the previous local calendar day', () => {
-  assert.deepEqual(context.rangeFor('yesterday', '', '', anchor), [+today - 864e5, +today]);
+  assert.deepEqual(Array.from(context.rangeFor('yesterday', '', '', anchor)), [+today - 864e5, +today]);
 });
 
 test('rolling 7-day and 30-day ranges include today', () => {
-  assert.deepEqual(context.rangeFor('7d', '', '', anchor), [+today - 6 * 864e5, +today + 864e5]);
-  assert.deepEqual(context.rangeFor('30d', '', '', anchor), [+today - 29 * 864e5, +today + 864e5]);
+  assert.deepEqual(Array.from(context.rangeFor('7d', '', '', anchor)), [+today - 6 * 864e5, +today + 864e5]);
+  assert.deepEqual(Array.from(context.rangeFor('30d', '', '', anchor)), [+today - 29 * 864e5, +today + 864e5]);
 });
 
 test('month range uses calendar month boundaries', () => {
@@ -35,18 +35,18 @@ test('month range uses calendar month boundaries', () => {
   start.setDate(1);
   const end = new Date(start);
   end.setMonth(end.getMonth() + 1);
-  assert.deepEqual(context.rangeFor('month', '', '', anchor), [+start, +end]);
+  assert.deepEqual(Array.from(context.rangeFor('month', '', '', anchor)), [+start, +end]);
 });
 
 test('custom ranges include both selected dates', () => {
-  const result = context.rangeFor('custom', '2026-12-01', '2026-12-05', anchor);
+  const result = Array.from(context.rangeFor('custom', '2026-12-01', '2026-12-05', anchor));
   assert.equal(result[1] - result[0], 5 * 864e5);
   assert.equal(new Date(result[0]).getDate(), 1);
   assert.equal(new Date(result[1] - 1).getDate(), 5);
 });
 
 test('custom ranges normalise reversed dates', () => {
-  const forward = context.rangeFor('custom', '2026-12-01', '2026-12-05', anchor);
-  const reversed = context.rangeFor('custom', '2026-12-05', '2026-12-01', anchor);
+  const forward = Array.from(context.rangeFor('custom', '2026-12-01', '2026-12-05', anchor));
+  const reversed = Array.from(context.rangeFor('custom', '2026-12-05', '2026-12-01', anchor));
   assert.deepEqual(reversed, forward);
 });
