@@ -21,6 +21,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate embedded JavaScript
+        run: |
+          python3 - <<'PY'
+          import re
+          html = open("app/src/main/assets/spendwise.html", encoding="utf-8").read()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline app script, found {len(scripts)}")
+          open("/tmp/spendwise.js", "w", encoding="utf-8").write(scripts[0])
+          PY
+          node --check /tmp/spendwise.js
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
       - name: Upload validation APK
