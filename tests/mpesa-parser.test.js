@@ -72,3 +72,8 @@ test('rejects invalid timestamps and zero-value messages', () => {
   assert.equal(parse(sms('Ksh100.00 airtime purchase.', 0)), undefined);
   assert.equal(parse(sms('Ksh0.00 airtime purchase.')), undefined);
 });
+
+test('Android startup and SMS import never clear the existing transaction array', () => {
+  assert.doesNotMatch(html, /if\(window\.Android&&S\.demo\)\{S\.tx=\[\]/);
+  assert.doesNotMatch(html, /SpendwiseImport=l=>\{let ch=0;if\(S\.demo\)\{S\.tx=\[\]/);
+});
