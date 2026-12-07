@@ -66,13 +66,13 @@ same=(v,a,b)=>rng(v,a)[0]==rng(v,b)[0],tm=t=>new Date(t).toLocaleTimeString('en-
 dl=t=>new Date(t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),
 esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
 col=p=>p>100?'var(--er)':p>=80?'var(--wa)':'var(--ok)',lab=p=>p>100?'Over limit':p>=80?'Slow down':'On track';
-if(window.Android&&S.demo){S.tx=[];S.demo=0}
+if(window.Android&&S.demo){S.demo=0;save()}
 if(S.demo&&!S.tx.length){let z=7,R=()=>(z=z*16807%2147483647)/2147483647;const P=[['Naivas Supermarket','Food and groceries','t',900],['Kenya Power','Bills and utilities','t',1800],['Bolt','Transport','t',450],['Safaricom data bundle','Airtime and data','t',250],['Sent to Wanjiru Kamau','Other','p',1500],['Sent to Brian Otieno','Other','p',900]];
 for(let i=0;i<75;i++){const b=Date.now()-i*DAY;for(let j=0,n=1+(R()*2|0);j<n;j++){const p=P[R()*6|0];S.tx.push({id:'d'+i+j,t:+d0(b)+(8+R()*11)*36e5,n:p[0],a:Math.round(p[3]*(.5+R())/10)*10,y:'s',c:p[1],k:p[2]})}
 if(i%11==3)S.tx.push({id:'i'+i,t:+d0(b)+9*36e5,n:'Received from Wanjiru',a:6500,y:'i',c:'Other',k:'p'});if(i%17==5)S.tx.push({id:'o'+i,t:+d0(b)+11*36e5,n:'To own Equity account',a:1500,y:'o',c:'Other',k:'t'})}
 save()}
 // Native bridge: Android calls SpendwiseImport([{id,t,n,a,y,c,k}]) with parsed messages
-window.SpendwiseImport=l=>{let ch=0;if(S.demo){S.tx=[];S.demo=0;ch=1}const have=new Set(S.tx.map(x=>x.id));l.forEach(x=>{if(!have.has(x.id)){x.c=S.rules[x.n]||x.c||'Other';S.tx.push(x);ch=1}});save();ch&&go()};
+window.SpendwiseImport=l=>{let ch=0;if(S.demo){S.demo=0;ch=1}const have=new Set(S.tx.map(x=>x.id));l.forEach(x=>{if(!have.has(x.id)){x.c=S.rules[x.n]||x.c||'Other';S.tx.push(x);ch=1}});save();ch&&go()};
 const row=x=>`<button class="row" onclick="det('${x.id}')"><div class="ic">${esc(x.n.replace(/^(Sent to|Received from|To) /,'')[0]||'?')}</div><div class="f1"><b>${esc(x.n)}</b>${S.rules[x.n]?' <span class="mu">· learned</span>':''}<div class="mu">${x.y=='s'?esc(x.c):TY[x.y]} · ${tm(x.t)}</div></div>${x.y=='s'?`<b>-${K(x.a)}</b>`:x.y=='i'?`<b class="pos">+${K(x.a)}</b>`:`<span class="mu">Not counted<br>${K(x.a)}</span>`}</button>`;
 const PG=['h','t','s','b','a','g','p','m'],TAB=['h','t','s','b','a','g'];
 S.stk=(Array.isArray(S.stk)?S.stk:[]).filter(p=>PG.includes(p));if(!PG.includes(S.pg))S.pg='h';
