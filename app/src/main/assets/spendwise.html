@@ -51,7 +51,78 @@ input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px c
 .dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
 .ts{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--tx);color:var(--bg);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9;animation:rise .3s both}.ts button{border:0;background:none;color:var(--ac);font-weight:800}
 .bx{min-width:0;padding:12px 10px}.bx b{font-size:16px;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body><div id="app"></div><div id="sh"></div><script>const $=s=>document.querySelector(s),DAY=864e5,TH={Ocean:'#2f7bff',Emerald:'#00875a',Royal:'#6a4bc4',Sunset:'#c2410c',Rose:'#c2185b'},
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Spendwise signature interface */
+:root{--ac:#7250df;--sw-yellow:#f5c84b;--sw-ink:#17142a}
+body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:520px;padding:22px 18px 126px}
+.sw-head{display:flex;justify-content:space-between;align-items:center;margin:2px 0 22px}
+.sw-brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:850;letter-spacing:-.7px}
+.sw-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:11px;background:var(--ac);color:white;font-size:17px;box-shadow:0 5px 15px #7250df55}
+.sw-dot{color:var(--sw-yellow)}
+.sw-greet{font-size:12px;color:var(--mu);margin-top:13px}
+.sw-user{font-size:25px;font-weight:850;letter-spacing:-1px}
+.sw-wave{color:#e9b52e;font-size:15px}
+.sw-avatar{width:43px;height:43px;border:1px solid var(--ln);border-radius:15px;background:var(--cd);color:var(--ac);font-weight:850;font-size:17px}
+.sw-hero{position:relative;overflow:hidden;border-radius:28px;padding:21px 20px 18px;background:radial-gradient(circle at 90% 0%,#a58bff66,transparent 35%),linear-gradient(140deg,#332064 0%,#6441ba 54%,#8062dc 100%);color:#fff;box-shadow:0 18px 38px #5534a833;margin-bottom:14px}
+.sw-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff1b;border-radius:50%;right:-92px;bottom:-112px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff06;pointer-events:none}
+.sw-hero-top,.sw-period-row,.sw-hero-foot,.sw-limit-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sw-hero-top>span,.sw-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.35px;opacity:.72}
+.sw-hero-top button{border:1px solid #ffffff42;background:#ffffff18;color:white;border-radius:11px;width:34px;height:34px}
+.sw-period-row{margin-top:17px;align-items:center}
+.sw-period{font-size:14px;font-weight:700}
+.sw-period-switch{display:flex;padding:3px;background:#21133c55;border-radius:11px;gap:2px}
+.sw-period-switch button{border:0;border-radius:8px;padding:6px 9px;background:transparent;color:#ffffffa8;font-size:11px;font-weight:700}
+.sw-period-switch button.active{background:var(--sw-yellow);color:#33245c}
+.sw-total{font-size:38px;font-weight:850;letter-spacing:-1.7px;margin:8px 0 9px}
+.sw-hero-foot{font-size:11px;color:#ffffffc9}
+.sw-hero-pill{padding:5px 8px;border-radius:20px;background:#ffffff20;color:#fff}
+.sw-progress{height:7px;border-radius:9px;background:#ffffff2c;margin:13px 0 8px;overflow:hidden}
+.sw-progress i{display:block;height:100%;border-radius:9px;background:var(--sw-yellow);transition:width .5s}
+.sw-limit-row{font-size:11px;color:#ffffffc2}
+.sw-limit-row b{color:#fff}
+.sw-cash-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:24px}
+.sw-cash-card{min-width:0;text-align:left;border:1px solid var(--ln);border-radius:20px;padding:15px 13px;background:var(--cd);color:var(--tx);box-shadow:0 8px 20px #15102b0a}
+.sw-cash-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:17px;margin-bottom:13px}
+.sw-cash-icon.income{background:#dcf8e9;color:#07834f}.sw-cash-icon.expense{background:#fff0d3;color:#b56b00}
+.sw-label{display:block;font-size:9px;letter-spacing:1.2px;color:var(--mu);font-weight:800}
+.sw-cash-value{display:block;font-size:19px;letter-spacing:-.6px;margin:4px 0;white-space:nowrap}
+.sw-cash-card small{font-size:10px;color:var(--mu)}
+.sw-section{margin:0 0 23px}
+.sw-section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:11px}
+.sw-eyebrow{color:var(--ac);opacity:1;font-size:9px}
+.sw-section-head h2{font-size:19px;letter-spacing:-.55px;margin:3px 0 0}
+.sw-link{border:0;background:transparent;color:var(--ac);font-size:11px;font-weight:800;padding:5px 0}
+.sw-chart-card,.sw-break-card,.sw-recent-card{border:1px solid var(--ln);border-radius:21px;background:var(--cd);padding:16px}
+.sw-chart-summary{display:flex;align-items:baseline;gap:8px}.sw-chart-summary b{font-size:20px}.sw-chart-summary span{font-size:10px;color:var(--mu)}
+.sw-bars{height:116px;display:flex;align-items:stretch;gap:10px;margin-top:15px}
+.sw-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.sw-bar-track{height:91px;width:100%;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--ac) 6%,var(--bg));border-radius:8px;overflow:hidden}
+.sw-bar-track i{display:block;width:100%;min-height:3px;border-radius:8px;background:linear-gradient(180deg,#a58cff,#6744c9)}
+.sw-bar-track i.peak{background:linear-gradient(180deg,#f7d66e,#eab936)}
+.sw-bar-col span{font-size:9px;color:var(--mu);font-weight:700}
+.sw-break-row{display:flex;align-items:center;gap:9px;margin:2px 0 7px;font-size:12px}
+.sw-break-dot{width:9px;height:9px;border-radius:4px;background:#7754d8}.dot-1{background:#f2c44d}.dot-2{background:#40b99a}
+.sw-break-name{flex:1;color:var(--mu)}.sw-break-row b{font-size:12px}
+.sw-break-track{height:5px;border-radius:8px;background:var(--bg);overflow:hidden;margin:0 0 13px 18px}
+.sw-break-fill{display:block;height:100%;border-radius:8px;background:#7754d8}.fill-1{background:#f2c44d}.fill-2{background:#40b99a}
+.sw-transaction{width:100%;display:flex;align-items:center;gap:11px;padding:11px 0;border:0;border-top:1px solid var(--ln);background:transparent;text-align:left;color:var(--tx)}
+.sw-transaction:first-child{border-top:0;padding-top:0}
+.sw-tx-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:13px;background:#fff0d9;color:#a86600;font-size:17px;flex:none}
+.sw-tx-icon.is-income{background:#ddf7e9;color:#07834f}
+.sw-tx-main{flex:1;min-width:0}.sw-tx-main b,.sw-tx-main small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw-tx-main b{font-size:12px}.sw-tx-main small{font-size:10px;color:var(--mu);margin-top:3px}
+.sw-transaction strong{font-size:12px;white-space:nowrap}
+.sw-empty{padding:16px 4px;text-align:center;color:var(--mu);font-size:12px;line-height:1.6}
+.sw-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.sw-quick-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px;border-radius:18px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);text-align:left}
+.sw-quick-grid button>span{color:var(--ac);font-size:20px}.sw-quick-grid b{font-size:12px}.sw-quick-grid small{font-size:10px;color:var(--mu)}
+.dk .sw-cash-card,.dk .sw-chart-card,.dk .sw-break-card,.dk .sw-recent-card,.dk .sw-quick-grid button{background:linear-gradient(145deg,#171421,#101116);border-color:#292436}
+.dk .sw-bar-track{background:#ffffff0b}.dk .sw-break-track{background:#ffffff12}
+.nv{background:color-mix(in srgb,var(--cd) 90%,transparent);border:1px solid var(--ln);box-shadow:0 12px 34px #17102c35}
+.nv button{font-size:10px}.nv button svg{width:21px;height:21px}
+@media(min-width:520px){#app{padding-left:22px;padding-right:22px}}
+</style></head><body><div id="app"></div><div id="sh"></div><script>const $=s=>document.querySelector(s),DAY=864e5,TH={Ocean:'#2f7bff',Emerald:'#00875a',Royal:'#6a4bc4',Sunset:'#c2410c',Rose:'#c2185b'},
 CATS=['Food and groceries','Transport','Bills and utilities','Airtime and data','Rent','Shopping','Other'],
 TY={s:'Spending',i:'Income',o:'Own transfer',l:'Loan'},MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let S;try{S=JSON.parse(localStorage.sw3)}catch(e){}
@@ -105,23 +176,20 @@ function wel(){return`<div class="r"><div class="ic" style="width:40px">$</div><
 <button class="b" onclick="S.name=$('#n').value.trim();S.email=$('#e').value.trim();S.done=1;go('h')">Continue</button><button class="g" style="width:100%;margin-top:8px;border:0" onclick="S.done=1;go('h')">Skip for now</button>`}
 const lk=()=>`<h1 style="margin-top:30vh">Enter PIN</h1><input id="pn" type="password" inputmode="numeric" maxlength="6"><button class="b" onclick="$('#pn').value==S.pin?(S.lock=0,go()):(this.textContent='Wrong PIN, try again')">Unlock</button>${window.Android&&Android.canBiometric()?'<button class="g" style="width:100%;margin-top:10px" onclick="Android.authenticate()">Use fingerprint</button>':''}`;
 if(S.pin)S.lock=1;
-function home(){const v=S.v,t=S.sel,L=inr(v,t),spent=sp(L),lm=S.lim[v],pv=sp(inr(v,shift(v,t,-1))),h=new Date().getHours(),now=Date.now(),
-nm={d:'daily',w:'weekly',m:'monthly'}[v],bf=['the day before','the week before','the month before']['dwm'.indexOf(v)],w0=wk(t),
-by={};L.filter(x=>x.y=='s').forEach(x=>by[x.n]=(by[x.n]||0)+x.a);const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0],pc=lm.v?spent/lm.v*100:0,
-tl=x=>{const a=inr(x,t);return sp(a)},bl={d:same('d',t,now)?'Today':new Date(t).toLocaleDateString('en-US',{weekday:'short',day:'numeric'}),w:same('w',t,now)?'This week':'Week of '+d0(w0).getDate(),m:same('m',t,now)?'This month':MO[new Date(t).getMonth()]},
-I=inr(v,t),inn=I.filter(x=>x.y=='i').reduce((s,x)=>s+x.a,0),ot=sp(I),mth=new Date(t).getMonth(),DW=[0,1,2,3,4,5,6].map(i=>sp(inr('d',+w0+i*DAY))),mxw=Math.max(1,...DW);
-return`<div class="r sb" style="margin-bottom:10px"><div class="r"><button class="av" onclick="go('p')">${esc((S.name||'?')[0].toUpperCase())}</button><div><span class="mu">Good ${h<12?'morning':h<17?'afternoon':'evening'}</span><div><b style="font-size:19px">${esc(S.name||'there')}</b></div></div></div><button class="g" aria-label="Settings" style="padding:9px 11px" onclick="go('g')">${ic('g')}</button></div>
-${ban()}${lm.on?`<p style="margin:6px 0 12px">You are <b style="color:${col(pc)}">${K(Math.abs(lm.v-spent))}</b> ${spent>lm.v?'over':'under'} your ${nm} limit. ${pc>100?'Ease off.':pc>=80?'Almost at your limit.':'Nice pace.'}</p>`:''}
-<div class="sc">${[-2,-1,0,1,2].map(k=>{const m=shift('m',t,k),a=new Date(m);return`<button class="g ${k==0?'on':''}" onclick="S.sel=${same('m',m,now)?'Date.now()':m};go()">${MO[a.getMonth()].slice(0,3)}</button>`}).join('')}</div>
-<div class="r sb" style="margin:8px 0"><button class="g" onclick="S.sel=${shift(v,t,-1)};go()">‹</button><b>${v=='d'?dl(t):v=='w'?dl(w0)+' to '+dl(+w0+6*DAY):MO[mth]+' '+new Date(t).getFullYear()}</b><button class="g" onclick="S.sel=${Math.min(shift(v,t,1),now)};go()" ${same(v,t,now)?'disabled style="opacity:.4"':''}>›</button></div>
-<div class="r" style="margin-bottom:12px">${[0,1,2,3,4,5,6].map(i=>{const d=+w0+i*DAY,a=same('d',d,t);return`<button class="day ${a&&v=='d'?'on':''}" ${v=='w'&&same('w',d,t)&&!a?'style="background:color-mix(in srgb,var(--ac) 14%,transparent)"':''} onclick="S.sel=${Math.min(d,now)};go()"><span class="mu" style="color:inherit">${'MTWTFSS'[i]}</span><b>${new Date(d).getDate()}</b><i class="mb" style="height:${Math.max(3,DW[i]/mxw*24)}px"></i></button>`}).join('')}</div>
-<div class="r" style="margin-bottom:14px;align-items:stretch">${['d','w','m'].map(x=>`<button class="bx ${S.v==x?'on':''}" onclick="S.v='${x}';go()"><span style="font-size:12px;opacity:.85">${{d:bl.d,w:bl.w,m:bl.m}[x]}</span><b>${K(tl(x))}</b></button>`).join('')}</div>
-<div class="cd"><div class="r sb"><span class="mu">Spent ${v=='d'?'on '+dl(t):v=='w'?'this week':'in '+MO[mth]}</span>${lm.on?`<span class="st" style="background:${col(pc)}">${lab(pc)} · ${Math.round(pc)}%</span>`:''}</div>
-<div class="big">${K(spent)}</div>${lm.on?`<div class="bar"><i style="width:${Math.min(pc,100)}%;background:${col(pc)}"></i></div><div>${spent>lm.v?K(spent-lm.v)+' over your limit of '+K(lm.v):K(lm.v-spent)+' left of '+K(lm.v)}</div><div class="mu">${{d:'Daily limit · resets at midnight',w:'Weekly limit · about '+K(lm.v/7)+' a day',m:'Monthly limit · resets on the 1st'}[v]}</div>`:`<div class="mu" style="margin-top:8px">No ${nm} limit. <a href="#" onclick="go('b');return false" style="color:var(--ac)">Set one</a></div>`}
-<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)">${top?`<div>Most sent to <b>${esc(top[0].replace(/^Sent to /,''))}</b> · ${K(top[1])}</div>`:'<div class="mu">No spending in this period.</div>'}${pv&&spent?`<div class="mu"><b style="color:${spent>pv?'var(--er)':'var(--ok)'}">${Math.abs(Math.round((spent-pv)/pv*100))}% ${spent>pv?'more':'less'}</b> than ${bf}</div>`:''}</div></div>
-<div class="r" style="margin-bottom:14px"><button class="b f1" onclick="ed()">+ Add expense</button></div>
-<div class="cd"><div class="r sb"><b>Money in and out</b><span class="mu">${v=='d'?dl(t):bl[v]}</span></div><div class="r sb" style="margin-top:10px"><div><span class="mu">In</span><br><b class="pos">+${K(inn)}</b></div><div><span class="mu">Out</span><br><b>${K(ot)}</b></div><div><span class="mu">Net</span><br><b>${inn-ot<0?'-':'+'}${K(Math.abs(inn-ot))}</b></div></div><div class="mu" style="margin-top:8px">Own transfers and loans are not counted.</div></div>
-<div class="r sb"><h2>Recent</h2><a href="#" onclick="go('t');return false" class="mu">See all</a></div><div class="cd" style="padding:4px 16px">${L.sort((a,b)=>b.t-a.t).slice(0,5).map(row).join('')||empty('No transactions yet','New M-Pesa messages appear here automatically.')}</div>`+nav()}
+function home(){
+const v=S.v,t=S.sel,L=inr(v,t),spent=sp(L),lm=S.lim[v],pv=sp(inr(v,shift(v,t,-1))),h=new Date().getHours(),now=Date.now(),nm={d:'daily',w:'weekly',m:'monthly'}[v],w0=wk(t),mth=new Date(t).getMonth(),I=inr(v,t),inn=I.filter(x=>x.y=='i').reduce((s,x)=>s+x.a,0),net=inn-spent,pc=lm.v?spent/lm.v*100:0;
+const days=[0,1,2,3,4,5,6].map(i=>sp(inr('d',+w0+i*DAY))),maxDay=Math.max(1,...days),recent=S.tx.filter(x=>x.y=='s'||x.y=='i').sort((a,b)=>b.t-a.t).slice(0,5),cats={};L.filter(x=>x.y==='s').forEach(x=>cats[x.c]=(cats[x.c]||0)+x.a);const top=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,3),total=top.reduce((n,x)=>n+x[1],0)||1;
+const period=v=='d'?'Today':v=='w'?'This week':'This month',gTotal=(S.goals||[]).reduce((n,g)=>n+(+g.saved||0),0);
+return `<header class="sw-head"><div><div class="sw-brand"><span class="sw-mark">S</span><span>spendwise<span class="sw-dot">.</span></span></div><div class="sw-greet">Good ${h<12?'morning':h<17?'afternoon':'evening'},</div><div class="sw-user">${esc(S.name||'there')} <span class="sw-wave">✦</span></div></div><button class="sw-avatar" onclick="go('p')" aria-label="Profile">${esc((S.name||'S')[0].toUpperCase())}</button></header>
+${ban()}
+<section class="sw-hero"><div class="sw-hero-top"><span>YOUR SPENDING</span><button onclick="S.dark=!S.dark;go()" aria-label="Toggle appearance">${S.dark?'☼':'☾'}</button></div><div class="sw-period-row"><div class="sw-period">${period}</div><div class="sw-period-switch">${['d','w','m'].map(x=>`<button class="${v==x?'active':''}" onclick="S.v='${x}';go()">${{d:'Day',w:'Week',m:'Month'}[x]}</button>`).join('')}</div></div><div class="sw-total">${K(spent)}</div><div class="sw-hero-foot"><span>${pv?(`${spent>=pv?'↑':'↓'} ${Math.round(Math.abs(spent-pv)/pv*100)}% vs previous period`):'Your recorded spending'}</span><span class="sw-hero-pill">${Math.round(pc)}% of limit</span></div><div class="sw-progress"><i style="width:${Math.min(100,pc)}%"></i></div><div class="sw-limit-row"><span>${lm.on?'Spending limit':'No spending limit set'}</span><b>${lm.on?K(Math.max(0,lm.v-spent))+' left':'Set a limit'}</b></div></section>
+<section class="sw-cash-grid"><button class="sw-cash-card" onclick="go('s')"><span class="sw-cash-icon income">↙</span><span class="sw-label">MONEY IN</span><b class="sw-cash-value">${K(inn)}</b><small>Income received</small></button><button class="sw-cash-card" onclick="go('s')"><span class="sw-cash-icon expense">↗</span><span class="sw-label">MONEY OUT</span><b class="sw-cash-value">${K(spent)}</b><small>Recorded expenses</small></button></section>
+<section class="sw-section"><div class="sw-section-head"><div><span class="sw-eyebrow">YOUR ACTIVITY</span><h2>Spending rhythm</h2></div><button class="sw-link" onclick="go('s')">See insights ↗</button></div><div class="sw-chart-card"><div class="sw-chart-summary"><b>${K(spent)}</b><span>spent this ${v=='d'?'day':v=='w'?'week':'month'}</span></div><div class="sw-bars">${days.map((n,i)=>`<div class="sw-bar-col"><div class="sw-bar-track"><i style="height:${Math.max(4,n/maxDay*100)}%" class="${n===Math.max(...days)&&n>0?'peak':''}"></i></div><span>${'MTWTFSS'[i]}</span></div>`).join('')}</div></div></section>
+<section class="sw-section"><div class="sw-section-head"><div><span class="sw-eyebrow">SPENDING BREAKDOWN</span><h2>Where it goes</h2></div><button class="sw-link" onclick="go('s')">Details ↗</button></div><div class="sw-break-card">${top.length?top.map((c,i)=>`<div class="sw-break-row"><span class="sw-break-dot dot-${i}"></span><span class="sw-break-name">${esc(c[0])}</span><b>${K(c[1])}</b></div><div class="sw-break-track"><i class="sw-break-fill fill-${i}" style="width:${c[1]/total*100}%"></i></div>`).join(''):'<div class="sw-empty">Your category breakdown will appear here as you record spending.</div>'}</div></section>
+<section class="sw-section"><div class="sw-section-head"><div><span class="sw-eyebrow">RECENT ACTIVITY</span><h2>Latest transactions</h2></div><button class="sw-link" onclick="go('t')">View all ↗</button></div><div class="sw-recent-card">${recent.map(x=>`<button class="sw-transaction" onclick="det('${String(x.id).replace(/'/g,"\\'")}')"><span class="sw-tx-icon ${x.y=='i'?'is-income':''}">${x.y=='i'?'↓':'↗'}</span><span class="sw-tx-main"><b>${esc(x.n)}</b><small>${esc(x.c||TY[x.y])} · ${tm(x.t)}</small></span><strong class="${x.y=='i'?'pos':''}">${x.y=='i'?'+':'−'}${K(x.a)}</strong></button>`).join('')||'<div class="sw-empty">No transactions yet. Your activity will show here.</div>'}</div></section>
+<section class="sw-quick-grid"><button onclick="ed()"><span>＋</span><b>Add transaction</b><small>Record money in or out</small></button><button onclick="go('a')"><span>✳</span><b>Savings goals</b><small>${K(gTotal)} saved so far</small></button></section>
+${nav()}`
+}
 function txs(){const t=S.tm,a=inr('m',t),q=S.q.toLowerCase(),F={all:()=>1,s:x=>x.y=='s',i:x=>x.y=='i',n:x=>x.y=='o'||x.y=='l'},
 L=a.filter(F[S.f]).filter(x=>!q||(x.n+x.c+x.a+dl(x.t)).toLowerCase().includes(q)).sort((a,b)=>b.t-a.t),g={};L.forEach(x=>(g[+d0(x.t)]=g[+d0(x.t)]||[]).push(x));
 return`<h1>Transactions</h1><input placeholder="Search name, category, amount or date" value="${esc(S.q)}" oninput="S.q=this.value;go();const i=$('input');i.focus();i.setSelectionRange(99,99)">
